@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.thatgamestudio.untangle",
+      "sha256_cert_fingerprints": [
+        "8C:C8:BA:3F:03:3D:3D:D7:C1:D9:88:17:AF:3D:3B:29:48:49:B8:D0:27:5E:8D:CE:72:36:D1:B7:B5:52:08:91"
+      ]
+    }
+  }
+]

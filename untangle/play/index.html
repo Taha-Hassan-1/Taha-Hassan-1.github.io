@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you untangle this? | Untangle</title>
+<meta name="description" content="A friend shared an Untangle puzzle with you. Drag the dots until no lines cross.">
+<meta name="theme-color" content="#0b1133">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="preload" href="../../assets/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THaT Game Studio">
+<meta property="og:title" content="Can you untangle this?">
+<meta property="og:description" content="A friend shared an Untangle puzzle with you. Drag the dots until no lines cross.">
+<meta property="og:image" content="https://taha-hassan-1.github.io/assets/img/untangle-og.jpg">
+<meta property="og:url" content="https://taha-hassan-1.github.io/untangle/play/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<style>
+.code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: clamp(1.3rem, 6vw, 1.9rem); font-weight: 700; letter-spacing: .04em; margin: 6px 0 14px; color: var(--ink); overflow-wrap: anywhere; user-select: all; }
+.play-card { margin-top: 28px; }
+.play-card p { margin: 0; color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="../../"><img class="brand-logo" src="../../assets/img/that-game-studio.webp" width="99" height="74" alt="THaT Game Studio"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../">Games</a>
+      <a href="../../feedback/">Feedback</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="narrow">
+    <section class="game-hero" style="margin-top:0">
+      <img class="icon" src="../../assets/img/untangle-icon-384.webp" alt="Untangle app icon" width="200" height="200">
+      <div>
+        <p class="eyebrow">Untangle</p>
+        <h1 id="title">Can you untangle this?</h1>
+        <p class="lead" id="lead">A friend shared a puzzle with you. Drag the dots until no lines cross.</p>
+        <div class="actions">
+          <a class="btn btn-primary" id="open" href="#" hidden>Play this puzzle</a>
+          <a class="btn btn-primary" id="store" href="https://play.google.com/store/apps/details?id=com.thatgamestudio.untangle">Get it on Google Play</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="card play-card" id="code-card" hidden>
+      <p>Puzzle code</p>
+      <div class="code" id="code"></div>
+      <button class="btn btn-ghost" id="copy" type="button" style="font:inherit;font-weight:700;cursor:pointer">Copy the code</button>
+      <p style="margin-top:16px">Just installed the game? Tap the link again, or open Modes, then Puzzle Challenge, and paste the code.</p>
+    </div>
+    <noscript><p class="lead">The puzzle code is at the end of this page's address, after "c=". Enter it in the game under Modes, then Puzzle Challenge.</p></noscript>
+  </main>
+  <script>
+  (function () {
+    var store = 'https://play.google.com/store/apps/details?id=com.thatgamestudio.untangle';
+    var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+    var good = /^UT(-[0-9A-HJKMNP-TV-Z]{4}){3}$/.test(code);
+    var android = /Android/i.test(navigator.userAgent);
+    var $ = function (id) { return document.getElementById(id); };
+
+    if (!good) {
+      $('title').textContent = 'This link has no puzzle in it';
+      $('lead').textContent = 'Part of it may have been cut off. Ask your friend to share it again, or play your own puzzles in Untangle.';
+      return;
+    }
+    $('code').textContent = code;
+    $('code-card').hidden = false;
+    if (android) {
+      // Opens the game when it is installed; the browser goes to Google Play when it is not.
+      $('open').href = 'intent://play?c=' + code + '#Intent;scheme=untangle;package=com.thatgamestudio.untangle;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+      $('open').hidden = false;
+      $('store').className = 'btn btn-ghost';
+    } else {
+      $('lead').textContent += ' Untangle is a free game for Android: open this link on an Android phone to play.';
+    }
+    $('copy').addEventListener('click', function () {
+      var done = function () { $('copy').textContent = 'Copied'; };
+      var select = function () { getSelection().selectAllChildren($('code')); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(code).then(done, select); } else { select(); }
+    });
+  })();
+  </script>
+  <footer class="site-footer">
+    <span>&copy; 2026 THaT Game Studio</span>
+    <span><a href="../../feedback/">Feedback</a> &middot; <a href="mailto:tahahassan672@gmail.com">tahahassan672@gmail.com</a></span>
+  </footer>
+</div>
+</body>
+</html>
