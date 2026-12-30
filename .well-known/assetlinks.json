@@ -5,6 +5,9 @@
       "namespace": "android_app",
       "package_name": "com.thatgamestudio.untangle",
       "sha256_cert_fingerprints": [
+        "3F:AB:E2:7B:59:72:71:D1:C0:12:79:70:59:FD:CE:9D:49:2E:44:B7:0D:00:40:C4:BE:F0:F2:BB:BA:1E:61:56",
+        "1C:0E:26:8F:EF:9E:C0:D6:00:3E:45:1F:B0:FB:BF:13:79:0D:2B:7D:E9:8F:A0:D6:D4:18:C8:71:DC:B1:CE:AB",
+        "C7:75:7C:3A:3F:10:24:1A:B6:FE:85:7E:3B:7B:2E:31:CC:AD:BA:40:34:7E:85:23:5D:95:92:B3:9D:EF:7C:ED",
         "8C:C8:BA:3F:03:3D:3D:D7:C1:D9:88:17:AF:3D:3B:29:48:49:B8:D0:27:5E:8D:CE:72:36:D1:B7:B5:52:08:91"
       ]
     }
